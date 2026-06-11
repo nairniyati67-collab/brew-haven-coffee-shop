@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Brew Haven</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/index.html" class="logo"><span class="logo-icon">☕</span><span>Brew Haven</span></a>
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/menu.html">Menu</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+        <div>
+          <h2 style="margin-bottom:1.5rem;">Get in Touch</h2>
+          <div class="card" style="padding:2rem;margin-bottom:1.5rem;">
+            <p style="margin-bottom:1rem;">📍 <strong>Address:</strong><br>123 Coffee Street, Brew City, BC 12345</p>
+            <p style="margin-bottom:1rem;">📞 <strong>Phone:</strong><br>+1 (555) 123-4567</p>
+            <p style="margin-bottom:1rem;">✉️ <strong>Email:</strong><br>hello@brewhaven.com</p>
+            <p>🕐 <strong>Hours:</strong><br>Mon-Fri: 7AM-9PM | Sat-Sun: 8AM-10PM</p>
+          </div>
+        </div>
+
+        <div class="card" style="padding:2rem;">
+          <h3 style="margin-bottom:1.5rem;">Send a Message</h3>
+          <form id="contact-form">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" class="form-control form-control-plain" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" class="form-control form-control-plain" required>
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" class="form-control form-control-plain" required>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea class="form-control form-control-plain" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-bottom"><p>&copy; 2024 Brew Haven Coffee Shop.</p></div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Message sent successfully! We\'ll get back to you soon.', 'success');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

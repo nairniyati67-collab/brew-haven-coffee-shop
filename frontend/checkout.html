@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Brew Haven</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/index.html" class="logo"><span class="logo-icon">☕</span><span>Brew Haven</span></a>
+      <ul class="nav-links">
+        <li><a href="/cart.html">← Back to Cart</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div id="user-menu" style="display:none;align-items:center;gap:0.75rem;">
+          <span class="user-name" style="color:white;font-weight:500;"></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>Checkout</h1>
+    <p>Complete your order</p>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width:700px;">
+      <div id="loading" class="loading"><div class="spinner"></div></div>
+      <div id="checkout-items"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-bottom"><p>&copy; 2024 Brew Haven Coffee Shop.</p></div>
+  </footer>
+
+  <script src="/js/images.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/cart.js"></script>
+</body>
+</html>

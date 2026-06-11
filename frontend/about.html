@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Brew Haven</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/index.html" class="logo"><span class="logo-icon">☕</span><span>Brew Haven</span></a>
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/menu.html">Menu</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div id="auth-links" style="display:flex;gap:0.5rem;">
+          <a href="/login.html" class="btn btn-secondary btn-sm" style="color:white;border-color:white;">Login</a>
+        </div>
+        <div class="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>About Brew Haven</h1>
+    <p>Our story, our passion, our coffee</p>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width:1000px;">
+      <div style="text-align:center;margin-bottom:2rem;">
+        <img src="/images/interior/hero.jpg" alt="Brew Haven main seating area"
+             class="interior-hero" onerror="handleImgError(this, 'interior')">
+      </div>
+
+      <h2 style="margin-bottom:1rem;">Our Story</h2>
+      <p style="color:var(--text-light);line-height:1.9;margin-bottom:1.5rem;">
+        Founded in 2020, Brew Haven Coffee Shop began as a small dream — to create a space where exceptional coffee meets genuine human connection. What started as a single espresso machine in a cozy corner has grown into a beloved community hub where students, professionals, and coffee enthusiasts gather daily.
+      </p>
+      <p style="color:var(--text-light);line-height:1.9;margin-bottom:1rem;">
+        Every bean we roast, every cup we pour, reflects our commitment to quality, sustainability, and the art of coffee making. We partner directly with farmers across Colombia, Ethiopia, and Brazil to ensure fair trade practices and the finest beans.
+      </p>
+
+      <h2 style="margin:2.5rem 0 1rem;">Step Inside Brew Haven</h2>
+      <p style="color:var(--text-light);line-height:1.9;margin-bottom:1.5rem;">
+        Warm wood tones, soft lighting, and the rich aroma of freshly ground beans — our interior is designed to feel like a second home. Whether you're here to work, catch up with friends, or simply enjoy a quiet moment with your favorite brew, every corner of Brew Haven welcomes you.
+      </p>
+
+      <div class="interior-gallery">
+        <div class="interior-card interior-wide">
+          <img src="/images/interior/lounge.jpg" alt="Cozy cafe lounge" loading="lazy"
+               onerror="handleImgError(this, 'interior')">
+          <span class="interior-card-caption">Cozy Lounge — relax with your favorite brew</span>
+        </div>
+        <div class="interior-card">
+          <img src="/images/interior/bar.jpg" alt="Barista counter" loading="lazy"
+               onerror="handleImgError(this, 'interior')">
+          <span class="interior-card-caption">Our Bar — crafted with care</span>
+        </div>
+        <div class="interior-card">
+          <img src="/images/interior/window.jpg" alt="Window seating" loading="lazy"
+               onerror="handleImgError(this, 'interior')">
+          <span class="interior-card-caption">Window Seats — perfect for reading</span>
+        </div>
+        <div class="interior-card">
+          <img src="/images/interior/evening.jpg" alt="Evening ambiance" loading="lazy"
+               onerror="handleImgError(this, 'interior')">
+          <span class="interior-card-caption">Evening Ambiance — warm & inviting</span>
+        </div>
+        <div class="interior-card interior-wide">
+          <img src="/images/interior/full.jpg" alt="Full coffee shop interior" loading="lazy"
+               onerror="handleImgError(this, 'interior')">
+          <span class="interior-card-caption">The Full Experience — where community meets coffee</span>
+        </div>
+      </div>
+
+      <div class="features-grid" style="margin-top:3rem;">
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Our Mission</h3>
+          <p>To deliver exceptional coffee experiences while fostering community and supporting sustainable farming practices worldwide.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👁️</div>
+          <h3>Our Vision</h3>
+          <p>To become the most loved coffee destination, known for quality, warmth, and innovation in every cup we serve.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💎</div>
+          <h3>Our Values</h3>
+          <p>Quality, integrity, community, sustainability, and passion — the pillars that guide everything we do at Brew Haven.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-bottom"><p>&copy; 2024 Brew Haven Coffee Shop.</p></div>
+  </footer>
+
+  <script src="/js/images.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

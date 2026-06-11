@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard | Brew Haven</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/index.html" class="logo"><span class="logo-icon">☕</span><span>Brew Haven</span></a>
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/menu.html">Menu</a></li>
+        <li><a href="/customer-dashboard.html">Dashboard</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/cart.html" class="cart-badge" style="color:white;font-size:1.3rem;">🛒<span class="cart-count" style="display:none;">0</span></a>
+        <div id="user-menu" style="display:flex;align-items:center;gap:0.75rem;">
+          <span class="user-name" style="color:white;font-weight:500;"></span>
+          <a href="#" id="logout-btn" class="btn btn-secondary btn-sm" style="color:white;border-color:white;">Logout</a>
+        </div>
+        <div class="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>My Dashboard</h1>
+    <p>Welcome back, <span id="welcome-name">Customer</span>!</p>
+  </div>
+
+  <section class="section" id="customer-dashboard">
+    <div class="container">
+      <div class="dashboard-tabs">
+        <button class="tab-btn active" data-tab="tab-orders">Order History</button>
+        <button class="tab-btn" data-tab="tab-favorites">Favorite Coffees</button>
+        <button class="tab-btn" data-tab="tab-profile">Profile</button>
+        <button class="tab-btn" data-tab="tab-settings">Account Settings</button>
+      </div>
+
+      <div id="tab-orders" class="tab-content active">
+        <h2 style="margin-bottom:1.5rem;">Order History</h2>
+        <div id="order-history"><div class="loading"><div class="spinner"></div></div></div>
+      </div>
+
+      <div id="tab-favorites" class="tab-content">
+        <h2 style="margin-bottom:1.5rem;">Favorite Coffees</h2>
+        <div id="favorites-list"><div class="loading"><div class="spinner"></div></div></div>
+      </div>
+
+      <div id="tab-profile" class="tab-content">
+        <h2 style="margin-bottom:1.5rem;">Profile Management</h2>
+        <div class="card" style="padding:2rem;max-width:500px;">
+          <form id="profile-form">
+            <div class="form-group">
+              <label for="profile-name">Full Name</label>
+              <input type="text" id="profile-name" class="form-control form-control-plain" required>
+            </div>
+            <div class="form-group">
+              <label for="profile-email">Email</label>
+              <input type="email" id="profile-email" class="form-control form-control-plain" disabled>
+            </div>
+            <div class="form-group">
+              <label for="profile-role">Role</label>
+              <input type="text" id="profile-role" class="form-control form-control-plain" disabled>
+            </div>
+            <div class="form-group">
+              <label for="profile-joined">Member Since</label>
+              <input type="text" id="profile-joined" class="form-control form-control-plain" disabled>
+            </div>
+            <div class="form-group">
+              <label for="profile-password">New Password (optional)</label>
+              <input type="password" id="profile-password" class="form-control form-control-plain" placeholder="Leave blank to keep current">
+            </div>
+            <button type="submit" class="btn btn-primary">Update Profile</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="tab-settings" class="tab-content">
+        <h2 style="margin-bottom:1.5rem;">Account Settings</h2>
+        <div class="card" style="padding:2rem;max-width:500px;">
+          <form id="settings-form">
+            <div class="form-group">
+              <label><input type="checkbox" id="email-notifications" checked> Email order notifications</label>
+            </div>
+            <div class="form-group">
+              <label><input type="checkbox" id="promo-emails"> Receive promotional emails</label>
+            </div>
+            <div class="form-group">
+              <label>Preferred Coffee Category</label>
+              <select class="filter-select" style="width:100%;">
+                <option>Espresso</option>
+                <option>Latte</option>
+                <option>Cappuccino</option>
+                <option>Cold Brew</option>
+                <option>All</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-bottom"><p>&copy; 2024 Brew Haven Coffee Shop.</p></div>
+  </footer>
+
+  <script src="/js/images.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

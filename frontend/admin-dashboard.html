@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Brew Haven</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/index.html" class="logo"><span class="logo-icon">☕</span><span>Brew Haven Admin</span></a>
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/menu.html">Menu</a></li>
+        <li><a href="/admin-dashboard.html">Dashboard</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div id="user-menu" style="display:flex;align-items:center;gap:0.75rem;">
+          <span class="user-name" style="color:white;font-weight:500;"></span>
+          <a href="#" id="logout-btn" class="btn btn-secondary btn-sm" style="color:white;border-color:white;">Logout</a>
+        </div>
+        <div class="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>Admin Dashboard</h1>
+    <p>Manage your coffee shop operations</p>
+  </div>
+
+  <section class="section" id="admin-dashboard">
+    <div class="container">
+      <div class="dashboard-grid">
+        <div class="stat-card">
+          <div class="stat-icon users">👥</div>
+          <div class="stat-info"><h3 id="stat-users">0</h3><p>Total Users</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orders">📦</div>
+          <div class="stat-info"><h3 id="stat-orders">0</h3><p>Total Orders</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon revenue">💰</div>
+          <div class="stat-info"><h3 id="stat-revenue">$0</h3><p>Total Revenue</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon products">☕</div>
+          <div class="stat-info"><h3 id="stat-products">0</h3><p>Products</p></div>
+        </div>
+      </div>
+
+      <div class="dashboard-tabs">
+        <button class="tab-btn active" data-tab="tab-recent">Recent Orders</button>
+        <button class="tab-btn" data-tab="tab-inventory">Inventory</button>
+      </div>
+
+      <div id="tab-recent" class="tab-content active">
+        <h2 style="margin-bottom:1.5rem;">Recent Orders</h2>
+        <div id="recent-orders"><div class="loading"><div class="spinner"></div></div></div>
+      </div>
+
+      <div id="tab-inventory" class="tab-content">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+          <h2>Coffee Inventory</h2>
+          <button class="btn btn-primary" onclick="openModal('add-coffee-modal')">+ Add Coffee</button>
+        </div>
+        <div id="inventory-table"><div class="loading"><div class="spinner"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add Coffee Modal -->
+  <div class="modal-overlay" id="add-coffee-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add New Coffee</h3>
+        <button class="modal-close" onclick="closeModal('add-coffee-modal')">&times;</button>
+      </div>
+      <form id="add-coffee-form">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="add-name" class="form-control form-control-plain" required>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" id="add-category" class="form-control form-control-plain" placeholder="e.g. Latte, Espresso" required>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="add-description" class="form-control form-control-plain" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Price ($)</label>
+          <input type="number" id="add-price" class="form-control form-control-plain" step="0.01" min="0.01" required>
+        </div>
+        <div class="form-group">
+          <label>Stock Quantity</label>
+          <input type="number" id="add-stock" class="form-control form-control-plain" min="0" value="50" required>
+        </div>
+        <div class="form-group">
+          <label>Image URL (optional — uses default coffee image if empty)</label>
+          <input type="text" id="add-image" class="form-control form-control-plain" placeholder="/images/coffee/espresso.jpg">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Add Coffee</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Coffee Modal -->
+  <div class="modal-overlay" id="edit-coffee-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Coffee</h3>
+        <button class="modal-close" onclick="closeModal('edit-coffee-modal')">&times;</button>
+      </div>
+      <form id="edit-coffee-form">
+        <input type="hidden" id="edit-coffee-id">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="edit-name" class="form-control form-control-plain" required>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" id="edit-category" class="form-control form-control-plain" required>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="edit-description" class="form-control form-control-plain" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Price ($)</label>
+          <input type="number" id="edit-price" class="form-control form-control-plain" step="0.01" min="0.01" required>
+        </div>
+        <div class="form-group">
+          <label>Stock Quantity</label>
+          <input type="number" id="edit-stock" class="form-control form-control-plain" min="0" required>
+        </div>
+        <div class="form-group">
+          <label>Image URL</label>
+          <input type="url" id="edit-image" class="form-control form-control-plain">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Update Coffee</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom"><p>&copy; 2024 Brew Haven Coffee Shop — Admin Panel</p></div>
+  </footer>
+
+  <script src="/js/images.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
